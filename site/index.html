@@ -8,12 +8,13 @@
   <title>SpecWM · Turning Verification into Refinement for Streaming World Models</title>
   <link rel="stylesheet" href="style.css">
   <script src="gallery.js" defer></script>
+  <script src="comparisons.js" defer></script>
 </head>
 <body id="top">
   <nav class="topbar" aria-label="Main navigation">
     <div class="shell nav-inner">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span>SpecWM</a>
-      <div class="nav-links"><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#results">Results</a><a href="https://arxiv.org/abs/2611.26211">Paper ↗</a></div>
+      <div class="nav-links"><a href="#gallery">Gallery</a><a href="#comparisons">Compare</a><a href="#method">Method</a><a href="#results">Results</a><a class="nav-paper" href="https://arxiv.org/abs/2611.26211">Paper ↗</a></div>
     </div>
   </nav>
   <main>
@@ -79,6 +80,57 @@
         </div>
       </section>
     </div>
+    <section class="compare-section" id="comparisons" aria-labelledby="compare-title"><div class="shell">
+      <div class="editorial"><h2 id="compare-title">Side by <em>side</em></h2><p>Compare four methods at the same point in a control sequence. The two cases from the paper and nine from the supplement use the sampled frames shown in the original figures.</p></div>
+      <div class="compare-board">
+        <div class="compare-toolbar">
+          <div class="case-groups" role="group" aria-label="Comparison collections"></div>
+          <label class="case-picker">Scene
+            <select id="compare-scene">
+              <optgroup label="Main paper">
+                <option value="balloon" data-count="6" data-start="5" data-ratio="832/464" data-figure="paper-comparisons" data-note="Follow the striped envelope through the turn. Late in the sequence, Draft-only loses the balloon and SDVG-style cuts it off at the top. Target-only and SpecWM keep it in view.">Balloon flight</option>
+                <option value="shark" data-count="8" data-start="6" data-ratio="720/544" data-figure="paper-comparisons" data-note="Watch the viewpoint as the shark swims. Draft-only and SDVG-style stay near the surface, while Target-only and SpecWM reveal the shark against the deeper blue water.">Underwater shark</option>
+              </optgroup>
+              <optgroup label="WBench">
+                <option value="walking" data-count="8" data-start="6" data-ratio="832/464" data-figure="walking" data-note="Use the pedestrian’s shadow and the pavement as landmarks. The paper marks moments when Draft-only and SDVG-style confuse the camera’s turn with the pedestrian’s motion.">Pedestrian</option>
+                <option value="harbor" data-count="8" data-start="7" data-ratio="832/464" data-figure="harbor" data-note="Follow the mooring rope and red buoy along the dock. Target-only and SpecWM bring the foreground back into view. The middle two rows linger on the boats as the camera turns.">Sunset harbor</option>
+                <option value="car" data-count="8" data-start="6" data-ratio="832/464" data-figure="wbench-parked-car" data-note="Watch the red car against the lane markings. It should stay stopped while the camera turns. In the marked interval the Draft-only and SDVG-style cars appear to move.">Stopped sports car</option>
+              </optgroup>
+              <optgroup label="LongSpecBench">
+                <option value="terrace" data-count="8" data-start="5" data-ratio="832/464" data-figure="longspec-terrace" data-note="The red cushions make the return view easy to recognize. Target-only and SpecWM turn back toward the terrace furniture. Draft-only and SDVG-style continue to face the railing and sea.">Rooftop revisit</option>
+                <option value="cafe" data-count="8" data-start="7" data-ratio="832/464" data-figure="cafe" data-note="Track the green cabinet as the camera sweeps back through the café. The source figure marks deteriorating detail in Draft-only and an incomplete right turn in SDVG-style.">Holiday café</option>
+              </optgroup>
+              <optgroup label="Hy-Nomas-Bench">
+                <option value="telescope" data-count="8" data-start="5" data-ratio="1066/586" data-figure="hy-nomas-telescope" data-note="Count the telescopes beside the low wall. At the fifth sample SDVG-style shows two, while SpecWM shows one. The four-step draft also loses scene structure late in the sequence.">Coastal telescope</option>
+                <option value="walkway" data-count="8" data-start="5" data-ratio="1066/586" data-figure="walkway" data-note="Use the parked cars and curb as fixed references. The marked frames in the Draft-only and SDVG-style rows show objects drifting as the camera moves past.">Parkside walkway</option>
+                <option value="mailbox" data-count="8" data-start="8" data-ratio="1066/586" data-figure="mailbox" data-note="Look along the fence as the mailbox moves across the frame. The Draft-only row develops a distorted structure. SDVG-style breaks the fence line and introduces extra objects.">Canal-side mailbox</option>
+              </optgroup>
+              <optgroup label="WorldScore · additional">
+                <option value="butterfly" data-count="10" data-start="7" data-ratio="624/624" data-figure="butterfly" data-note="Follow the butterfly against the tree trunks. The annotated comparison marks a missed camera response in the middle of the sequence and malformed geometry later in Draft-only.">Butterfly garden</option>
+              </optgroup>
+            </select>
+          </label>
+        </div>
+        <div class="compare-display" aria-busy="false">
+          <div class="compare-grid">
+            <div class="method-view" data-row="target"><h3>Target-only</h3><div class="sample-crop"><img src="comparisons/balloon/target.jpg" alt="Target-only, Balloon flight, sample 5" loading="lazy"></div></div>
+            <div class="method-view" data-row="draft"><h3>Draft-only</h3><div class="sample-crop"><img src="comparisons/balloon/draft.jpg" alt="Draft-only, Balloon flight, sample 5" loading="lazy"></div></div>
+            <div class="method-view" data-row="sdvg"><h3>SDVG-style</h3><div class="sample-crop"><img src="comparisons/balloon/sdvg.jpg" alt="SDVG-style, Balloon flight, sample 5" loading="lazy"></div></div>
+            <div class="method-view" data-row="specwm"><h3>SpecWM</h3><div class="sample-crop"><img src="comparisons/balloon/specwm.jpg" alt="SpecWM, Balloon flight, sample 5" loading="lazy"></div></div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-text"><label for="compare-time">Sampled frames</label><output id="compare-position" for="compare-time">5 / 6</output></div>
+            <div class="frame-track">
+              <img id="compare-strip" src="comparisons/balloon/specwm.jpg" loading="lazy" alt="">
+              <span class="frame-window" aria-hidden="true"></span>
+              <input type="range" id="compare-time" min="1" max="6" value="5" aria-valuetext="Sample 5 of 6">
+            </div>
+          </div>
+          <div class="compare-note"><p id="compare-note">Follow the striped envelope through the turn. Late in the sequence, Draft-only loses the balloon and SDVG-style cuts it off at the top. Target-only and SpecWM keep it in view.</p><a href="assets/paper-comparisons.pdf" id="compare-pdf">Annotated figure ↗</a></div>
+        </div>
+        <p id="compare-message" role="status" hidden></p>
+      </div>
+    </div></section>
     <section class="paper-section shell" id="method">
       <div class="editorial"><h2>Verification as <em>refinement</em></h2><p>A reward on decoded frames can tell a model to discard a draft. SpecWM uses the target’s latent velocity prediction to score the draft <em>and</em> produce a correction. Its shortest refinement reuses that prediction immediately.</p></div>
       <figure><a href="assets/motivation-full.webp"><picture><source media="(max-width: 640px)" srcset="assets/motivation.webp"><img loading="lazy" src="assets/motivation-full.webp" width="4938" height="1583" alt="A latent prediction provides a correction as well as a score. The right panel compares speed, aesthetics and navigation on WBench."></picture></a><figcaption>One target prediction supplies both a verification signal and a candidate that can replace the draft. <a class="figure-link" href="assets/motivation-full.webp">View at full resolution &#8599;</a></figcaption></figure>
@@ -95,6 +147,18 @@
         <article><h3>WBench Navigation</h3><strong>1.63<span>×</span></strong><p>SpecWM reaches <b>85.63</b> NavScore, alongside 85.49 for the 14B target and 75.99 for the 1.3B draft.</p></article>
         <article><h3>LongSpecBench</h3><strong>1.67<span>×</span></strong><p>Across 509-frame rollouts with repeated turns, revisit consistency reaches <b>76.56</b>, close to the target’s 76.77.</p></article>
         <article><h3>Hy-Nomas-Bench</h3><strong>1.33<span>×</span></strong><p>Across 280 cases, ties are the most frequent outcome against the eight-step target on all four human preference dimensions.</p></article>
+      </div>
+      <div class="result-table">
+        <table>
+          <caption>WBench Navigation <span>158 cases · Selected Table 1 results</span></caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Speedup ↑</th><th scope="col">HPSv3 ↑</th><th scope="col">Imaging ↑</th><th scope="col">NavScore ↑</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Target-only (14B)</th><td>1.00×</td><td>74.57</td><td>66.82</td><td>85.49</td></tr>
+            <tr><th scope="row">Draft-only (1.3B)</th><td>4.35×</td><td>72.49</td><td>64.67</td><td>75.99</td></tr>
+            <tr><th scope="row">SDVG-style</th><td>1.42×</td><td>73.98</td><td>66.04</td><td>75.92</td></tr>
+            <tr class="ours"><th scope="row">SpecWM</th><td>1.63×</td><td>77.66</td><td>67.19</td><td>85.63</td></tr>
+          </tbody>
+        </table>
       </div>
     </div></section>
   </main>
