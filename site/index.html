@@ -13,7 +13,7 @@
 <body id="top">
   <nav class="topbar" aria-label="Main navigation">
     <div class="shell nav-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span>SpecWM</a>
+      <a class="brand nav-brand" href="#top" aria-label="SpecWM"><span class="spec-ribbon" aria-hidden="true"></span><span>Spec<span class="brand-wm">WM</span></span></a>
       <div class="nav-links"><a href="#gallery">Gallery</a><a href="#comparisons">Compare</a><a href="#method">Method</a><a href="#results">Results</a><a class="nav-paper" href="https://arxiv.org/abs/2611.26211">Paper ↗</a></div>
     </div>
   </nav>
@@ -21,23 +21,27 @@
     <div class="showcase">
       <header class="shell hero">
         <div class="hero-copy">
-          <p class="credit"><a href="https://github.com/MAIR-Lab-HUST">MAIR Lab @ HUST</a><span>×</span>Tencent</p>
+          <p class="credit"><a href="https://github.com/MAIR-Lab-HUST">MAIR Lab <span class="at-hust">@ HUST</span></a><span class="partner-cross">×</span><span class="partner-tencent">Tencent</span></p>
           <h1><span class="wordmark">SpecWM</span><span class="paper-title">Turning Verification into <em>Refinement</em> for Streaming World Models</span></h1>
           <div class="resources"><a class="button primary" href="https://arxiv.org/abs/2611.26211">Read paper <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/MAIR-Lab-HUST/SpecWM">GitHub <span aria-hidden="true">↗</span></a></div>
           <div class="byline"><a href="mailto:mzyth@hust.edu.cn" title="Email corresponding author Zhiyuan Ma">✉ Zhiyuan Ma · mzyth@hust.edu.cn</a><span>Code coming soon</span></div>
         </div>
         <div class="screen" id="screen">
-          <div class="player-frame"><video id="player" src="media/play/balloon-flight.mp4" poster="media/posters/balloon-flight.webp" controls muted playsinline preload="none" aria-label="SpecWM video: Balloon flight"></video></div>
+          <div class="player-frame"><video id="player" src="media/play/stone-arcade.mp4" poster="media/posters/stone-arcade.webp" controls muted playsinline preload="none" aria-label="SpecWM video: Ancient arches"></video></div>
           <div class="screen-meta">
-            <div class="screen-info"><span class="scene-count" id="scene-count">01 / 10</span><strong id="scene-name" aria-live="polite">Balloon flight</strong></div>
-            <div class="screen-tools"><a id="original" href="media/original/balloon-flight.mp4" title="Open original MP4">Original MP4 ↗</a><button type="button" id="prev" aria-label="Previous scene">←</button><button type="button" id="next" aria-label="Next scene">→</button></div>
+            <div class="screen-info"><span class="scene-count" id="scene-count">01 / 10</span><strong id="scene-name" aria-live="polite">Ancient arches</strong></div>
+            <div class="screen-tools"><a id="original" href="media/original/stone-arcade.mp4" title="Open original MP4">Original MP4 ↗</a><button type="button" id="prev" aria-label="Previous scene">←</button><button type="button" id="next" aria-label="Next scene">→</button></div>
           </div>
         </div>
       </header>
       <section class="shell gallery" id="gallery" aria-labelledby="gallery-title">
         <div class="gallery-head"><h2 id="gallery-title">Scene <em>gallery</em></h2><span class="section-meta">10 videos</span></div>
         <div class="contact-sheet">
-          <a class="thumb" data-scene="balloon-flight" data-tint="90 118 221" href="media/play/balloon-flight.mp4" aria-current="true">
+          <a class="thumb" data-scene="stone-arcade" data-tint="174 133 85" href="media/play/stone-arcade.mp4" aria-current="true">
+            <span class="thumb-frame"><img src="media/posters/stone-arcade.webp" width="352" height="196" alt="" loading="lazy"><span class="thumb-play" aria-hidden="true">▶</span></span>
+            <span class="thumb-info"><span>Ancient arches</span><small>15.8 s</small></span>
+          </a>
+          <a class="thumb" data-scene="balloon-flight" data-tint="90 118 221" href="media/play/balloon-flight.mp4">
             <span class="thumb-frame"><img src="media/posters/balloon-flight.webp" width="352" height="196" alt="" loading="lazy"><span class="thumb-play" aria-hidden="true">▶</span></span>
             <span class="thumb-info"><span>Balloon flight</span><small>15.8 s</small></span>
           </a>
@@ -48,10 +52,6 @@
           <a class="thumb" data-scene="alpine-lake" data-tint="53 136 146" href="media/play/alpine-lake.mp4">
             <span class="thumb-frame"><img src="media/posters/alpine-lake.webp" width="352" height="196" alt="" loading="lazy"><span class="thumb-play" aria-hidden="true">▶</span></span>
             <span class="thumb-info"><span>Alpine lake</span><small>15.8 s</small></span>
-          </a>
-          <a class="thumb" data-scene="stone-arcade" data-tint="174 133 85" href="media/play/stone-arcade.mp4">
-            <span class="thumb-frame"><img src="media/posters/stone-arcade.webp" width="352" height="196" alt="" loading="lazy"><span class="thumb-play" aria-hidden="true">▶</span></span>
-            <span class="thumb-info"><span>Ancient arches</span><small>15.8 s</small></span>
           </a>
           <a class="thumb" data-scene="horseback-trail" data-tint="163 128 82" href="media/play/horseback-trail.mp4">
             <span class="thumb-frame"><img src="media/posters/horseback-trail.webp" width="352" height="196" alt="" loading="lazy"><span class="thumb-play" aria-hidden="true">▶</span></span>
