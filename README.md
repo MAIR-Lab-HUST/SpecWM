@@ -17,7 +17,7 @@
   <a href="#highlights">✨ Highlights</a> · <a href="#examples">🎬 Examples</a> · <a href="#method">🧠 Method</a> · <a href="#results">📊 Results</a> · <a href="#citation">📝 Citation</a>
 </p>
 
-![The target’s latent velocity prediction provides a score and a correction. The right panel compares speed, aesthetics, navigation and a horse-riding sequence.](site/assets/motivation.webp)
+[![The target’s latent velocity prediction provides a score and a correction. The right panel compares speed, aesthetics, navigation and a horse-riding sequence.](site/assets/motivation-full.webp)](https://mair-lab-hust.github.io/SpecWM/assets/motivation-full.webp)
 
 <a name="highlights"></a>
 
@@ -31,31 +31,31 @@
 
 ## 🎬 Qualitative examples
 
-Read each row from left to right. The rows show Target-only, Draft-only, SDVG-style and SpecWM under the controls drawn beneath the frames.
+Read each row from left to right. The rows show Target-only, Draft-only, SDVG-style and SpecWM under the controls drawn beneath the frames. Click a comparison to zoom into the original PDF.
 
 ### WBench Navigation · The camera turns around a stopped car
 
 The prompt calls for a red sports car waiting at a traffic light. As the camera turns, the car should move **within the image** while staying in the same place **on the road**. Watch the car against the lane markings in the highlighted frames. Draft-only mixes the camera turn with vehicle motion, and the SDVG-style car starts to move. SpecWM shows successive views of the stopped car, as Target-only does.
 
-![Four rows of a red car at a traffic light. Boxes mark unintended vehicle motion during camera turns.](readme-assets/wbench-parked-car.webp)
+[![Four rows of a red car at a traffic light. Boxes mark unintended vehicle motion during camera turns.](readme-assets/wbench-parked-car.webp)](https://mair-lab-hust.github.io/SpecWM/assets/wbench-parked-car.pdf)
 
 ### LongSpecBench · Turning back across a rooftop terrace
 
 The red cushions and glass railing give the viewer landmarks to recognize across turns. In the two marked intervals, Draft-only and SDVG-style turn too little and linger on the outward view. Follow the bottom row through the same intervals: SpecWM brings the terrace furniture back into view and the arrangement remains recognizable. This is what a revisit tests beyond the quality of any single frame.
 
-![Repeated turns on a rooftop terrace. Marked intervals compare the camera response and the reappearance of the terrace furniture.](readme-assets/longspec-terrace.webp)
+[![Repeated turns on a rooftop terrace. Marked intervals compare the camera response and the reappearance of the terrace furniture.](readme-assets/longspec-terrace.webp)](https://mair-lab-hust.github.io/SpecWM/assets/longspec-terrace.pdf)
 
 ### Hy-Nomas-Bench · Keeping one telescope at the coastal lookout
 
 Here all four methods use the same 8B weights. The four-step draft and eight-step target differ in denoising budget. The scene contains one telescope beside a low wall. In the marked SDVG-style frames, a second telescope appears beside the first. Draft-only loses the scene structure late in the sequence. In the SpecWM row the visible telescope stays a single object as the viewpoint changes.
 
-![Coastal lookout with one telescope. The SDVG-style row shows duplication and the Draft-only row marks a late structural failure.](readme-assets/hy-nomas-telescope.webp)
+[![Coastal lookout with one telescope. The SDVG-style row shows duplication and the Draft-only row marks a late structural failure.](readme-assets/hy-nomas-telescope.webp)](https://mair-lab-hust.github.io/SpecWM/assets/hy-nomas-telescope.pdf)
 
 <a name="method"></a>
 
 ## 🧠 Method
 
-![SpecWM pipeline showing the draft proposal, the fixed final-stage target probe and the three possible routes.](site/assets/pipeline.webp)
+[![SpecWM pipeline showing the draft proposal, the fixed final-stage target probe and the three possible routes.](site/assets/pipeline-full.webp)](https://mair-lab-hust.github.io/SpecWM/assets/pipeline-full.webp)
 
 1. **Probe the draft in latent space.** On LingBot, align the draft trajectory to the target’s noise levels. Given the same committed history and camera controls, one final-stage evaluation of the target velocity field produces a clean latent candidate. Its normalized L₁ distance from the draft output measures their disagreement.
 2. **Choose how much target computation to spend.** Two thresholds select **Accept** (keep the draft), **Refine** (correct the draft), or **Reject** (run the target’s full sampler). The shortest refinement directly uses the probe candidate, so it needs no additional target denoising.

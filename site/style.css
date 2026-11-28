@@ -25,6 +25,10 @@ a:focus-visible { outline: 3px solid #b45a15; outline-offset: 3px; }
 figure { margin: 0; padding: clamp(8px,2vw,22px); border: 1px solid var(--line); background: white; }
 img { width: 100%; height: auto; display: block; }
 figcaption { margin-top: 12px; }
+.figure-link { display: inline-block; margin-inline-start: .3em; }
+@media (min-width: 1200px) {
+  figure { width: min(1440px, 94vw); margin-inline: calc(50% - min(720px, 47vw)); }
+}
 .spread { display: grid; grid-template-columns: 1fr 1.65fr; gap: 6%; padding: clamp(30px,5vw,58px) 0; }
 h2 { margin: 0; font-size: clamp(28px,3.3vw,44px); }
 h3 { font-size: 18px; margin: 1.1em 0 .2em; }
