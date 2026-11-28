@@ -12,9 +12,9 @@
   <a href="https://mair-lab-hust.github.io/SpecWM/"><img alt="Open the project page" src="https://img.shields.io/badge/Project-Page-086e72?style=flat-square"></a>
   <img alt="Code coming soon" src="https://img.shields.io/badge/Code-Coming%20soon-626971?style=flat-square">
 </p>
-<p align="center">✉️ Corresponding author · <a href="mailto:mzyth@hust.edu.cn">Zhiyuan Ma · mzyth@hust.edu.cn</a></p>
+<p align="center">✉️ Corresponding author · <a href="mailto:mzyth@hust.edu.cn"><img src="readme-assets/links/contact.png" height="21" width="237" alt="Zhiyuan Ma · mzyth@hust.edu.cn"></a></p>
 <p align="center">
-  <a href="#highlights">✨ Highlights</a> · <a href="#examples">🎬 Examples</a> · <a href="#method">🧠 Method</a> · <a href="#results">📊 Results</a> · <a href="#citation">📝 Citation</a>
+  <a href="#highlights"><img src="readme-assets/links/highlights.png" height="21" width="99" alt="Highlights"></a> · <a href="#examples"><img src="readme-assets/links/examples.png" height="21" width="93" alt="Examples"></a> · <a href="#method"><img src="readme-assets/links/method.png" height="21" width="83" alt="Method"></a> · <a href="#results"><img src="readme-assets/links/results.png" height="21" width="77" alt="Results"></a> · <a href="#citation"><img src="readme-assets/links/citation.png" height="21" width="83" alt="Citation"></a>
 </p>
 
 ![The target’s latent velocity prediction provides a score and a correction. The right panel compares speed, aesthetics, navigation and a horse-riding sequence.](site/assets/motivation.webp)
