@@ -1,23 +1,35 @@
-<h1 align="center">SpecWM: Turning Verification into Refinement for Streaming World Models</h1>
+<h1 align="center">🎥 SpecWM: Turning Verification into Refinement for Streaming World Models</h1>
 
 <p align="center">
-  Jiaming Li<sup>1,2,*</sup>, Lingzhen Li<sup>1,*</sup>, Xiaze Yang<sup>1</sup>, Chenyu Zhu<sup>1</sup>, Kaiqi Liu<sup>3</sup>, Xiaotong Zhao<sup>2</sup>, Songlian Li<sup>2</sup>, Toyota Li<sup>2</sup>, Alan Zhao<sup>2</sup>, Haobin Zhong<sup>2</sup>, Yue Ma<sup>4</sup>, Zhiyuan Ma<sup>1,✉</sup>
+  <em>One target prediction can verify a draft video chunk and correct it.</em>
 </p>
 <p align="center">
-  <sup>1</sup> Huazhong University of Science and Technology · <sup>2</sup> Tencent · <sup>3</sup> Peking University · <sup>4</sup> The Hong Kong University of Science and Technology<br>
-  <sup>*</sup> Equal contribution · <sup>✉</sup> Corresponding author
+  <strong>MAIR Lab @ HUST &nbsp; × &nbsp; Tencent</strong>
 </p>
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.26211"><b>Paper</b></a> · <a href="https://arxiv.org/pdf/2611.26211">PDF</a> · <a href="https://mair-lab-hust.github.io/SpecWM/"><b>Project page</b></a> · <b>Code: Coming soon.</b>
+  <a href="https://arxiv.org/abs/2611.26211"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2611.26211-B31B1B?style=flat-square"></a>
+  <a href="https://arxiv.org/pdf/2611.26211"><img alt="Read the PDF" src="https://img.shields.io/badge/Paper-PDF-435478?style=flat-square"></a>
+  <a href="https://mair-lab-hust.github.io/SpecWM/"><img alt="Open the project page" src="https://img.shields.io/badge/Project-Page-086e72?style=flat-square"></a>
+  <img alt="Code coming soon" src="https://img.shields.io/badge/Code-Coming%20soon-626971?style=flat-square">
 </p>
-
-A streaming world model has to follow the next camera command before the user has moved on. A small model can draft the next video chunk quickly. If a verifier only scores decoded frames, however, a rejected chunk still costs a full run of the larger model. **SpecWM uses verification to produce a correction.** With both models frozen, it reaches target-level navigation control on WBench at **1.63×** the target’s generation speed.
+<p align="center">✉️ Corresponding author · <a href="mailto:mzyth@hust.edu.cn">Zhiyuan Ma · mzyth@hust.edu.cn</a></p>
+<p align="center">
+  <a href="#highlights">✨ Highlights</a> · <a href="#examples">🎬 Examples</a> · <a href="#method">🧠 Method</a> · <a href="#results">📊 Results</a> · <a href="#citation">📝 Citation</a>
+</p>
 
 ![The target’s latent velocity prediction provides a score and a correction. The right panel compares speed, aesthetics, navigation and a horse-riding sequence.](site/assets/motivation.webp)
 
-[Qualitative examples](#qualitative-examples) · [Method](#method) · [Results](#results) · [Citation](#citation)
+<a name="highlights"></a>
 
-## Qualitative examples
+## ✨ Highlights
+
+- 🔍 **Verification yields a correction.** The target’s latent velocity prediction supplies both a discrepancy score and a corrected draft. A chunk routed to one-step refinement can reuse that prediction immediately.
+- 🎮 **Refinement follows camera controls.** Short corrections favor perceptual quality. Longer corrections help the camera follow a change in direction. SpecWM assigns them according to when the control changes.
+- ⚡ **Target-level navigation at 1.63× speed.** On WBench, SpecWM scores **85.63** on navigation, alongside **85.49** for the 14B target. The same policy also works with a single Hy-Nomas network serving as both draft and target at different denoising budgets.
+
+<a name="examples"></a>
+
+## 🎬 Qualitative examples
 
 Read each row from left to right. The rows show Target-only, Draft-only, SDVG-style and SpecWM under the controls drawn beneath the frames.
 
@@ -39,7 +51,9 @@ Here all four methods use the same 8B weights. The four-step draft and eight-ste
 
 ![Coastal lookout with one telescope. The SDVG-style row shows duplication and the Draft-only row marks a late structural failure.](readme-assets/hy-nomas-telescope.webp)
 
-## Method
+<a name="method"></a>
+
+## 🧠 Method
 
 ![SpecWM pipeline showing the draft proposal, the fixed final-stage target probe and the three possible routes.](site/assets/pipeline.webp)
 
@@ -49,7 +63,9 @@ Here all four methods use the same 8B weights. The four-step draft and eight-ste
 
 LingBot’s 1.3B draft can prepare the next chunk while the 14B target verifies the current one. If the current draft is replaced, its continuation is generated again from the corrected history. Hy-Nomas runs the two roles sequentially with shared weights and one cache. On its eight-step grid the corresponding correction intervals span six, four and two fine steps.
 
-## Results
+<a name="results"></a>
+
+## 📊 Results
 
 **WBench Navigation.** Across the full 158-case split, SpecWM and SDVG-style both accept 68% of chunks. SpecWM refines another 13%, bringing the share that needs full target generation from 32% to 19%, including target-only fallback. The difference shows up in both the generation time and the navigation score.
 
@@ -66,7 +82,9 @@ LingBot’s 1.3B draft can prepare the next chunk while the 14B target verifies 
 
 Speedup is measured over the generation loop relative to each benchmark’s Target-only run. It includes verification, cache updates and any routing or rollback costs, and excludes model loading and final video decoding. LingBot uses four GPUs per model, with two groups for overlapped execution. Hy-Nomas uses the same eight-GPU allocation across methods.
 
-## Citation
+<a name="citation"></a>
+
+## 📝 Citation
 
 ```bibtex
 @misc{li2026specwm,

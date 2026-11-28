@@ -7,16 +7,18 @@ body { margin: 0; color: var(--ink); background: #fbfcfa; font: 17px/1.6 Inter, 
 nav,footer { border-block: 1px solid var(--line); font-size: 14px; }
 a { color: var(--accent); text-underline-offset: .2em; }
 .brand { font-size: 20px; font-weight: 750; text-decoration: none; }
-header { padding: clamp(28px,5vw,62px) 0 30px; }
-.eyebrow { color: var(--accent); margin: 0; font-weight: 650; }
+header { padding: clamp(28px,5vw,62px) 0 clamp(26px,4vw,44px); text-align: center; }
+.eyebrow { color: var(--accent); margin: 0; font: 600 13px/1.45 "IBM Plex Mono", Consolas, monospace; letter-spacing: .08em; }
 h1,h2 { font-family: "STIX Two Text", Georgia, serif; font-weight: 500; line-height: 1.08; text-wrap: balance; }
-h1 { max-width: 980px; font-size: clamp(29px,4.1vw,56px); margin: .3em 0 .42em; }
-h1 span { display: block; color: var(--accent); font-family: Inter, "Segoe UI", sans-serif; font-size: 1.45em; font-weight: 760; letter-spacing: -.06em; margin-bottom: .1em; }
-.authors { max-width: 990px; margin-bottom: .25em; }
-sup { font-size: .62em; color: var(--accent); }
-.aff,.credits,figcaption { color: #465959; font-size: 14px; }
-.aff,.credits { margin: .25em 0; }
-.links { flex-wrap: wrap; margin-top: 20px; font-size: 15px; }
+h1 { max-width: 890px; font-size: clamp(29px,4.1vw,56px); margin: .3em auto .42em; }
+h1 span { display: block; color: var(--accent); font-family: Inter, "Segoe UI", sans-serif; font-size: 1.45em; font-weight: 760; letter-spacing: -.055em; margin-bottom: .12em; }
+h1 em { color: var(--accent); }
+.partners { margin: .65em 0; font-size: clamp(17px,2vw,21px); font-weight: 650; }
+.partners span { padding-inline: .35em; color: var(--accent); font-weight: 400; }
+.contact,figcaption { color: #465959; font-size: 14px; }
+.contact { display: flex; justify-content: center; flex-wrap: wrap; gap: .15em .65em; align-items: baseline; margin: 1em 0 0; }
+.contact a { font-weight: 600; }
+.links { flex-wrap: wrap; justify-content: center; margin-top: 16px; font-size: 15px; }
 .links a { padding: 6px 15px; border: 1px solid var(--accent); border-radius: 4px; text-decoration: none; font-weight: 600; }
 .links a:first-child { background: var(--accent); color: white; }
 a:focus-visible { outline: 3px solid #b45a15; outline-offset: 3px; }
